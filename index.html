@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="বাংলা নাটক দেখুন — নাটকঘর" />
+<title>নাটকঘর — বাংলা নাটক দেখুন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12141c;
+    --panel: #1a1d28;
+    --panel-border: #2a2e3d;
+    --accent: #e8a33d;
+    --text: #f4f2ec;
+    --muted: #8b8e9e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .site-header { padding: 18px 20px; border-bottom: 1px solid var(--panel-border); }
+  .logo {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--accent);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .hero { max-width: 640px; margin: 0 auto; padding: 48px 20px 40px; text-align: center; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  .hero-sub { font-size: 15px; color: var(--muted); margin-bottom: 26px; }
+  .cta {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #1a1206;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .cta:hover { background: #f0b352; }
+  .cta:active { transform: scale(0.97); }
+
+  .trending { max-width: 1000px; margin: 0 auto; padding: 8px 20px 56px; }
+  .trending h2 { font-family: 'Noto Sans Bengali', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .card {
+    width: 100%;
+    display: block;
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+    padding: 0;
+  }
+  .card:hover .thumb { filter: brightness(1.1); }
+  .thumb { position: relative; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; margin-bottom: 8px; }
+  .thumb-1 { background: linear-gradient(135deg, #e8a33d, #1a1d28); }
+  .thumb-2 { background: linear-gradient(135deg, #b45a6b, #1a1d28); }
+  .thumb-3 { background: linear-gradient(135deg, #3f8f8a, #12141c); }
+  .thumb-4 { background: linear-gradient(135deg, #e8a33d, #6b5b95); }
+  .thumb-5 { background: linear-gradient(135deg, #6b5b95, #12141c); }
+  .thumb-6 { background: linear-gradient(135deg, #3f8f8a, #e8a33d); }
+  .play-badge {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(18,20,28,0.55);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-badge svg { width: 16px; height: 16px; fill: #fff; }
+  .ep-badge {
+    position: absolute; bottom: 8px; left: 8px;
+    background: rgba(18,20,28,0.7);
+    font-size: 11px; font-weight: 500;
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .card h3 { font-family: 'Noto Sans Bengali', sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .card .rating { font-size: 12px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--panel-border); padding: 22px 20px; text-align: center; font-size: 12px; color: var(--muted); }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,11,16,0.82);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+  }
+  .overlay.active { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 360px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 20px;
+    padding: 36px 28px 28px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .ring-wrap { position: relative; width: 88px; height: 88px; margin: 0 auto 20px; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-bg, .ring-fg { fill: none; stroke-width: 6; }
+  .ring-bg { stroke: var(--panel-border); }
+  .ring-fg {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-dasharray: 245;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear;
+  }
+  .ring-number {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 600;
+  }
+  .modal h2 { font-family: 'Noto Sans Bengali', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .modal p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .modal button {
+    width: 100%; padding: 13px; border-radius: 10px; border: none;
+    background: var(--accent); color: #1a1206;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-weight: 600; font-size: 15px; cursor: pointer;
+  }
+  .modal button:hover { background: #f0b352; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring-fg { transition: none; }
+    .modal { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">নাটকঘর</div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">নতুন ও জনপ্রিয়</p>
+    <h1>আপনার পছন্দের নাটক দেখুন</h1>
+    <p class="hero-sub">সেরা বাংলা নাটকগুলো এখন এক জায়গায়</p>
+    <button class="cta watch-trigger">দেখা শুরু করুন</button>
+  </section>
+
+  <section class="trending">
+    <h2>জনপ্রিয় নাটক</h2>
+    <div class="grid">
+      <button class="card watch-trigger">
+        <div class="thumb thumb-1">
+          <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="ep-badge">পর্ব 12</span>
+        </div>
+        <h3>মন যেখানে</h3>
+        <p class="rating">★ 4.7</p>
+      </button>
+      <button class="card watch-trigger">
+        <div class="thumb thumb-2">
+          <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="ep-badge">পর্ব 8</span>
+        </div>
+        <h3>ভালোবাসার গল্প</h3>
+        <p class="rating">★ 4.5</p>
+      </button>
+      <button class="card watch-trigger">
+        <div class="thumb thumb-3">
+          <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="ep-badge">পর্ব 20</span>
+        </div>
+        <h3>শেষ বিকেলের আলো</h3>
+        <p class="rating">★ 4.8</p>
+      </button>
+      <button class="card watch-trigger">
+        <div class="thumb thumb-4">
+          <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="ep-badge">পর্ব 15</span>
+        </div>
+        <h3>নতুন সকাল</h3>
+        <p class="rating">★ 4.6</p>
+      </button>
+      <button class="card watch-trigger">
+        <div class="thumb thumb-5">
+          <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="ep-badge">পর্ব 10</span>
+        </div>
+        <h3>রাতের আকাশ</h3>
+        <p class="rating">★ 4.4</p>
+      </button>
+      <button class="card watch-trigger">
+        <div class="thumb thumb-6">
+          <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="ep-badge">পর্ব 18</span>
+        </div>
+        <h3>হারানো সুর</h3>
+        <p class="rating">★ 4.9</p>
+      </button>
+    </div>
+  </section>
+
+  <footer>© নাটকঘর — বিনোদনের ঠিকানা</footer>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="ring-wrap">
+        <svg width="88" height="88">
+          <circle class="ring-bg" cx="44" cy="44" r="39" />
+          <circle class="ring-fg" id="ring" cx="44" cy="44" r="39" />
+        </svg>
+        <div class="ring-number" id="count">3</div>
+      </div>
+      <h2>নাটক শুরু হচ্ছে</h2>
+      <p>আপনার কন্টেন্ট লোড হচ্ছে...</p>
+      <button id="continueBtn">এগিয়ে যান</button>
+    </div>
+  </div>
+
+<script>
+  // 🔗 Replace this with your own link — the only place you need to edit
+  const REDIRECT_URL = "https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47";
+
+  // ⏱ Countdown length in seconds
+  const TOTAL = 3;
+  const CIRCUMFERENCE = 245;
+
+  const overlay = document.getElementById('overlay');
+  const countEl = document.getElementById('count');
+  const ringEl = document.getElementById('ring');
+  const continueBtn = document.getElementById('continueBtn');
+
+  let secondsLeft = TOTAL;
+  let timer = null;
+
+  function goNow() {
+    window.location.href = REDIRECT_URL;
+  }
+
+  function tick() {
+    const progress = (TOTAL - secondsLeft) / TOTAL;
+    ringEl.style.strokeDashoffset = CIRCUMFERENCE * progress;
+    countEl.textContent = secondsLeft;
+  }
+
+  function startRedirect() {
+    overlay.classList.add('active');
+    secondsLeft = TOTAL;
+    tick();
+    clearInterval(timer);
+    timer = setInterval(() => {
+      secondsLeft -= 1;
+      if (secondsLeft <= 0) {
+        clearInterval(timer);
+        goNow();
+        return;
+      }
+      tick();
+    }, 1000);
+  }
+
+  // Popup appears automatically the instant the page loads
+  startRedirect();
+
+  // Cards/CTA still work too, in case someone needs to retrigger
+  document.querySelectorAll('.watch-trigger').forEach(function (el) {
+    el.addEventListener('click', startRedirect);
+  });
+
+  continueBtn.addEventListener('click', goNow);
+</script>
+
+</body>
+</html>
